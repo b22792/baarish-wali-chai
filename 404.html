@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b2e35">
+<title>Baarish Wali Chai</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;display:grid;place-items:center;padding:24px 16px;overflow-x:hidden;
+font-family:Georgia,"Times New Roman",serif;color:#fdf3df;
+background:radial-gradient(600px 300px at 50% -60px,rgba(255,183,71,.28),transparent 70%),linear-gradient(180deg,#0b2e35,#07222a 70%)}
+main{width:min(430px,100%);text-align:center}
+.cup{width:118px;height:118px;margin:0 auto 10px;position:relative}
+.cup .steam{position:absolute;left:50%;top:2px;width:10px;height:44px;margin-left:-5px;border-radius:50%;
+background:linear-gradient(180deg,transparent,rgba(253,243,223,.85),transparent);filter:blur(3px);animation:rise 2.6s ease-in-out infinite}
+.cup .steam:nth-child(2){margin-left:-26px;animation-delay:.7s}
+.cup .steam:nth-child(3){margin-left:16px;animation-delay:1.3s}
+@keyframes rise{0%,100%{transform:translateY(6px) scaleY(.8);opacity:.35}50%{transform:translateY(-6px) scaleY(1.15);opacity:.95}}
+.cup .glass{position:absolute;left:50%;bottom:8px;width:74px;height:62px;margin-left:-37px;
+background:linear-gradient(180deg,#ffb347,#c96a1e);border:4px solid #fdf3df;border-top-width:6px;
+border-radius:6px 6px 18px 18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.cup .glass::after{content:"";position:absolute;left:6px;right:6px;top:5px;height:9px;border-radius:50%;background:rgba(255,243,214,.85)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:700;color:#ffcf87;margin-bottom:8px}
+h1{font-size:clamp(40px,12vw,60px);line-height:1.02;font-style:italic}
+#sub{margin:14px auto 24px;font-size:16px;line-height:1.55;max-width:340px;color:#e8dcc0}
+#card{background:#fdf6e3;color:#21313a;border:3px solid #173f47;border-radius:18px;padding:26px 22px 20px;box-shadow:0 22px 44px rgba(0,0,0,.45);text-align:left}
+#card.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 2px 7px;color:#7a4a16}
+input{width:100%;padding:14px 15px;margin-bottom:16px;border:2px solid #173f47;border-radius:10px;background:#fffaf0;color:#21313a;font-size:17px;outline:none;font-family:inherit}
+input:focus{box-shadow:0 0 0 4px rgba(255,183,71,.5)}
+#btn{width:100%;min-height:54px;border:2px solid #173f47;border-radius:999px;background:#c96a1e;color:#fff7e8;font-size:17px;font-weight:700;box-shadow:0 6px 0 #173f47;cursor:pointer;font-family:inherit}
+#btn:active{transform:translateY(3px);box-shadow:0 3px 0 #173f47}
+#btn:disabled{opacity:.55;cursor:wait}
+#msg{min-height:24px;margin-top:13px;color:#b23a48;font-weight:700;text-align:center}
+.bar{height:8px;border:2px solid #173f47;border-radius:99px;background:#fff;overflow:hidden;margin-top:6px}
+#barFill{height:100%;width:0;background:#e08a2e;transition:width .5s ease}
+#progressLine{min-height:22px;margin-top:9px;color:#14606e;font-weight:700;text-align:center}
+.foot{margin-top:20px;color:#ffcf87;font-style:italic}
+@media (prefers-reduced-motion:reduce){.cup .steam{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="cup" aria-hidden="true"><span class="steam"></span><span class="steam"></span><span class="steam"></span><span class="glass"></span></div>
+<p class="kicker">Sirf tumhare liye · koi jaldi nahi</p>
+<h1>Baarish<br>Wali Chai</h1>
+<p id="sub">Tapri ka shutter sirf ek chabi se khulta hai.<br>Apna naam aur woh chabi yahan rakho.</p>
+<div id="card">
+<form id="form" autocomplete="off">
+<label for="user">Naam</label>
+<input id="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tumhara naam">
+<label for="pass">Chabi</label>
+<input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+<button id="btn" type="submit">Shutter kholo ☕</button>
+</form>
+<p id="msg" role="alert"></p>
+<div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+<p id="progressLine"></p>
+</div>
+<p class="foot">Billi tapri par intezaar kar rahi hai…</p>
+</main>
+<script src="unlock.js"></script>
+</body>
+</html>
