@@ -41,15 +41,23 @@ async function tryOpen(keyBits, meta) {
   return JSON.parse(new TextDecoder().decode(plain));
 }
 
-function handToWorker(keyB64, index) {
-  return new Promise((resolve) => {
-    const target = navigator.serviceWorker.controller;
-    if (!target) return resolve(false);
-    const channel = new MessageChannel();
-    channel.port1.onmessage = (e) => resolve(!!e.data.ok);
-    target.postMessage({ type: "unlock", keyB64, index }, [channel.port2]);
-    setTimeout(() => resolve(false), 4000);
-  });
+async function handToWorker(keyB64, index) {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const target = navigator.serviceWorker.controller || reg?.active || reg?.waiting || reg?.installing;
+    if (target) {
+      const ok = await new Promise((resolve) => {
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => resolve(false), 6000);
+        channel.port1.onmessage = (e) => { clearTimeout(timer); resolve(!!e.data.ok); };
+        try { target.postMessage({ type: "unlock", keyB64, index }, [channel.port2]); }
+        catch { clearTimeout(timer); resolve(false); }
+      });
+      if (ok) return true;
+    }
+    await new Promise((r) => setTimeout(r, 700));
+  }
+  return false;
 }
 
 async function enter(keyBits, index) {
@@ -59,7 +67,18 @@ async function enter(keyBits, index) {
   sessionStorage.setItem("chai-inside", "1");
   progress(100, "gate khul gaya ✦");
   const ok = await handToWorker(keyB64, index);
-  if (!ok) { fail("kuch atak gaya… page dobara kholo"); return; }
+  if (!ok) {
+    const tries = Number(sessionStorage.getItem("chai-enter-tries") || 0);
+    if (tries < 2) {
+      sessionStorage.setItem("chai-enter-tries", String(tries + 1));
+      progress(90, "shutter phir se khol raha hu…");
+      setTimeout(() => location.reload(), 500);
+      return;
+    }
+    fail("kuch atak gaya… page dobara kholo");
+    return;
+  }
+  sessionStorage.removeItem("chai-enter-tries");
   const next = sessionStorage.getItem("chai-next") || "index.html";
   sessionStorage.removeItem("chai-next");
   setTimeout(() => location.replace(next), 350);
@@ -125,6 +144,7 @@ async function boot() {
     return;
   }
 
+  $("#form").style.display = "";
   $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const user = $("#user").value.trim().toLowerCase();
